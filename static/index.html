@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Note — Single-Page Notes App</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✎</span>
+        <div>
+          <h1>Quick Note</h1>
+          <p class="subtitle">Write once, stored instantly in SQLite via Python backend</p>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <span id="connection-pill" class="status-pill" title="Backend connection status">
+          <span class="status-dot"></span>
+          <span id="connection-text">Connecting…</span>
+        </span>
+        <span id="notes-count-pill" class="count-pill">0 notes</span>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="composer-card" aria-label="Write a new note">
+        <form id="note-form" novalidate>
+          <div class="composer-fields">
+            <input
+              id="note-title"
+              name="title"
+              type="text"
+              class="title-input"
+              placeholder="Title (optional)"
+              maxlength="200"
+              autocomplete="off"
+            >
+            <textarea
+              id="note-content"
+              name="content"
+              class="content-input"
+              placeholder="Write a quick note… (Press Ctrl + Enter to save)"
+              rows="4"
+              maxlength="20000"
+              required
+            ></textarea>
+          </div>
+
+          <div class="composer-toolbar">
+            <div class="toolbar-left">
+              <div class="color-picker" role="radiogroup" aria-label="Note color">
+                <button type="button" class="swatch swatch-default is-selected" data-color="default" aria-label="Default paper" aria-checked="true" role="radio"></button>
+                <button type="button" class="swatch swatch-amber" data-color="amber" aria-label="Warm amber" aria-checked="false" role="radio"></button>
+                <button type="button" class="swatch swatch-sage" data-color="sage" aria-label="Sage green" aria-checked="false" role="radio"></button>
+                <button type="button" class="swatch swatch-sky" data-color="sky" aria-label="Sky blue" aria-checked="false" role="radio"></button>
+                <button type="button" class="swatch swatch-lavender" data-color="lavender" aria-label="Soft lavender" aria-checked="false" role="radio"></button>
+                <button type="button" class="swatch swatch-rose" data-color="rose" aria-label="Muted rose" aria-checked="false" role="radio"></button>
+              </div>
+
+              <label class="pin-toggle">
+                <input id="note-pinned" type="checkbox">
+                <span>Pin to top</span>
+              </label>
+            </div>
+
+            <div class="toolbar-right">
+              <span id="char-count" class="char-count">0 / 20000</span>
+              <button id="save-btn" type="submit" class="btn-primary">
+                <span class="btn-label">Save Note</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section class="notes-section" aria-label="Saved notes">
+        <div class="notes-header">
+          <div class="notes-heading">
+            <h2>Saved Notes</h2>
+            <span id="sync-badge" class="sync-badge">Ready</span>
+          </div>
+
+          <div class="search-box">
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search saved notes…"
+              aria-label="Search saved notes"
+            >
+          </div>
+        </div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">🗒️</div>
+          <h3 id="empty-title">No notes yet</h3>
+          <p id="empty-subtitle">Write a note above and click <strong>Save Note</strong> to store it in the database.</p>
+        </div>
+
+        <div id="notes-grid" class="notes-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
